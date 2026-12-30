@@ -1,0 +1,21 @@
+# Zabezpečení: z webu nesmí jít stáhnout konfigurace, hesla ani interní soubory.
+# Aplikace je načítá přímo z disku (require / parse_ini_file), přes HTTP je nepotřebuje.
+
+# Skryté soubory a složky (.env, .git, .gitignore, .htaccess …)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Soubory pro build a vývoj
+<FilesMatch "^(Dockerfile|docker-compose.*\.yml|composer\.(json|lock)|php\.ini|README\.md)$|\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Skryté složky (/.git/...) a interní složky
+RewriteRule (^|/)\. - [F]
+RewriteRule ^(vendor|database|data|games|apache|mysql_data)(/|$) - [F]
+
+# V nahraných souborech se nesmí spouštět PHP
+RewriteRule ^uploads/.*\.(php\d?|phtml|phar)$ - [F,NC]
