@@ -4,7 +4,7 @@ Location-based adventure game inspirovaná klasickými šifrovačkami. Uživatel
 
 ## Technologie
 
-- **Backend:** PHP 8.2 + Apache (běží v Dockeru)
+- **Backend:** PHP 8.6 + Apache (běží v Dockeru)
 - **Databáze:** MySQL 8.0
 - **Mapy:** [mapy.cz API](https://api.mapy.cz/) (dlaždice + routing), Leaflet.js na frontendu
 - **Přihlášení:** Google OAuth2 ([`league/oauth2-google`](https://github.com/thephpleague/oauth2-google) přes Composer) nebo anonymně

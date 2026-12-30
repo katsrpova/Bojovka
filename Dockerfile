@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.6-apache
 
 # Nainstaluj potřebné PHP rozšíření
 RUN docker-php-ext-install pdo pdo_mysql mysqli
@@ -7,7 +7,8 @@ RUN docker-php-ext-install pdo pdo_mysql mysqli
 RUN apt-get update && apt-get install -y \
     libcurl4-openssl-dev \
     libssl-dev \
-    && docker-php-ext-install curl \
+    libonig-dev \
+    && docker-php-ext-install curl mbstring \
     && apt-get clean
 
 # Povol mod_rewrite pro Apache
